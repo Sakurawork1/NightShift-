@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightshift — AI automation for small teams</title>
+<meta name="description" content="Nightshift automates the repetitive work your team does by hand. Join the waitlist.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f7;--ink:#171b3a;--muted:#545a7d;--panel:#171b3a;--paper:#eef0f7;--lamp:#ffb627}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1230;--ink:#eef0f7;--muted:#a9aed0;--panel:#1b1f48}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+main,header,footer{max-width:46rem;margin:auto;padding:1.5rem}
+header{font-weight:700;font-size:1.25rem}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:2rem 0 1rem}
+h2{margin:3.5rem 0 1rem;line-height:1.15}
+p{color:var(--muted);max-width:36rem}
+form{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+input,button{font:inherit;padding:.85rem 1rem;border-radius:.5rem;border:2px solid var(--ink)}
+input{flex:1 1 15rem;background:transparent;color:inherit}
+button{background:var(--lamp);border-color:var(--lamp);color:#171b3a;font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+#msg{min-height:1.5em;font-weight:700;color:var(--ink)}
+.log{background:var(--panel);color:var(--paper);border-radius:1rem;padding:.5rem 1.25rem;list-style:none}
+.log li{display:grid;grid-template-columns:4.5rem 1fr;padding:.8rem 0;border-bottom:1px solid #ffffff22}
+.log li:last-child{border:0}
+.log b{color:var(--lamp)}
+footer{color:var(--muted);font-size:.9rem;margin-top:3rem}
+</style>
+</head>
+<body>
+<header>Nightshift</header>
+<main>
+<h1>Your busywork, done by morning.</h1>
+<p>We build AI automations for small teams: sorting inboxes, answering routine questions, moving data between tools. You check the results instead of doing the typing.</p>
+
+<form id="form">
+  <label class="hp" aria-hidden="true">Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+  <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address">
+  <button>Join the waitlist</button>
+</form>
+<p id="msg" role="status"></p>
+<p>We’ll only use your email to tell you about Nightshift.</p>
+
+<h2>What a night could look like</h2>
+<ul class="log">
+  <li><b>22:00</b><span>New support emails are sorted and replies drafted for your approval.</span></li>
+  <li><b>01:30</b><span>Invoices are read and entered into your spreadsheet.</span></li>
+  <li><b>04:00</b><span>Leads are researched and added to your contact list.</span></li>
+  <li><b>07:00</b><span>You get a short summary, including anything that needs a human.</span></li>
+</ul>
+
+<h2>How we start</h2>
+<p>You show us one task that eats your week. We automate that one first, test it with you, and only then add more.</p>
+</main>
+<footer>© 2027 Nightshift</footer>
+<script>
+// Paste your Formspree form URL here, e.g. https://formspree.io/f/abcdwxyz
+const ENDPOINT = "";
+
+const form = document.getElementById("form");
+const msg = document.getElementById("msg");
+const button = form.querySelector("button");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!ENDPOINT) { msg.textContent = "The waitlist isn’t open yet. Please check back soon."; return; }
+  button.disabled = true;
+  msg.textContent = "Joining…";
+  try {
+    const res = await fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    if (!res.ok) throw new Error();
+    form.reset();
+    msg.textContent = "You’re on the waitlist.";
+  } catch {
+    msg.textContent = "That didn’t go through. Please try again.";
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
