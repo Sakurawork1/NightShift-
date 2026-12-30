@@ -58,7 +58,7 @@ footer{color:var(--muted);font-size:.9rem;margin-top:3rem}
 <footer>© 2027 Nightshift</footer>
 <script>
 // Paste your Formspree form URL here, e.g. https://formspree.io/f/abcdwxyz
-const ENDPOINT = "";
+const ENDPOINT = "https://formspree.io/f/xoewbqjq";
 
 const form = document.getElementById("form");
 const msg = document.getElementById("msg");
